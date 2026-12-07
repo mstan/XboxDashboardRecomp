@@ -3,12 +3,17 @@ schema = "xboxllr.native-title.v1"
 [title]
 id = "xbox-dashboard-5960"
 name = "Xbox Dashboard"
+game_id = "FFFE0000"
 executable = "XboxDashboard"
 xbe_sha256 = "832862490c762a723856350142f49ded92b7ad966741eeb5b89e683006b16a0d"
 
 [launcher]
+ui_revision = "9d9c41e6b0ff80d5efe3960a1b7c7eaad36eac07"
 frame_modes = ["interpolated"]
 startup_intro = true
+
+[launcher.defaults."xboxllr.diagnostics/session-replay"]
+enabled = true
 
 [launcher.defaults."xboxlle.enhancement.visuals/antialiasing"]
 enabled = true
@@ -23,7 +28,7 @@ enabled = true
 options = { mode = "interpolated", rate = "60" }
 
 [mods]
-registry = "visual_registry.c"
+registry = "engine:visuals"
 
 [content]
 image = "xboxdash.xbe"
@@ -31,18 +36,23 @@ device = '\Device\Harddisk0\Partition2'
 drive = "C:"
 drive_owner = "TITLE"
 
+[content.source]
+kind = "fatx"
+partition = 2
+include = ["xboxdash.xbe", "xbox.xtf", "xbox book.xtf", "audio", "fonts", "xodash", "xboxdashdata.185ead00"]
+required_directories = ["xboxdashdata.185ead00"]
+
 [generation]
-profile = "../xboxllr/pilots/native-title/profiles/dashboard-5960.json"
+profile = "bindings.json"
+function_extents = "native-recovery.json"
 seeds = ["native-seeds.json"]
 bindings = ["cache", "cpu", "input", "audio", "d3d", "startup", "network"]
 unit_max_functions = 64
 unit_max_bytes = 524288
 
 [build]
-PILOT_NATIVE_OPTIMIZATION = "OPTIMIZED"
 PILOT_MEDIA = "HOST"
 PILOT_CACHE = "NATIVE"
-PILOT_CPU_PROBE = "NATIVE"
 PILOT_STARTUP = "NATIVE"
 PILOT_KERNEL_CLOCK = "NATIVE"
 PILOT_OPTICAL = "EMPTY"
