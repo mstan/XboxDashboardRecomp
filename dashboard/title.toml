@@ -8,7 +8,7 @@ executable = "XboxDashboard"
 xbe_sha256 = "832862490c762a723856350142f49ded92b7ad966741eeb5b89e683006b16a0d"
 
 [launcher]
-ui_revision = "9d9c41e6b0ff80d5efe3960a1b7c7eaad36eac07"
+ui_revision = "4e2f37ef7f8d2a998ebac22887ab2571427932ef"
 frame_modes = ["interpolated"]
 startup_intro = true
 
